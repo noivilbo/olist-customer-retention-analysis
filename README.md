@@ -7,6 +7,9 @@ recompra. Feita em Python.
 **Resposta curta:** o atraso piora muito a nota do pedido, mas explica pouco
 do motivo de poucos clientes voltarem a comprar.
 
+**Métodos:** análise de coortes, testes de hipótese, intervalos de confiança,
+análise de poder e checagem de qualidade dos dados.
+
 ## A pergunta
 
 Poucos clientes compram mais de uma vez no Olist. Uma explicação comum é que
@@ -68,8 +71,9 @@ prova.
 ## Recomendações
 
 1. **Não justificar investimento em logística só por retenção.** O efeito na
-   recompra é pequeno (cerca de 0,4 ponto percentual). O argumento para
-   melhorar a entrega está na satisfação dos clientes.
+   recompra parece pequeno (cerca de 0,4 ponto percentual) e, dado o tamanho
+   da amostra, pode até ser nulo. O argumento para melhorar a entrega está na
+   satisfação dos clientes.
 2. **Testar um cupom para clientes com atraso, em um teste A/B.** O dataset
    não permite avaliar isso (não há campanha nem grupo de controle). Como o
    efeito esperado é pequeno, calcular o tamanho da amostra antes de rodar.
@@ -85,6 +89,9 @@ prova.
   menor efeito que essa amostra detecta com segurança (0,60), então a
   estimativa pode estar exagerada. Com correção de Bonferroni para as duas
   hipóteses (limiar de 0,025), o resultado deixa de ser significativo.
+- **Só pedidos entregues.** Clientes com pedido cancelado ou que nunca
+  chegou ficam de fora, e eles provavelmente estão entre os mais
+  insatisfeitos. Por isso, o efeito do atraso pode estar subestimado.
 - **Vários pedidos por cliente.** Na análise das notas, um mesmo cliente pode
   aparecer mais de uma vez, o que deixa o intervalo um pouco mais otimista do
   que deveria.
@@ -94,7 +101,8 @@ prova.
   2017.
 - **Um único marketplace e uma janela curta.**
 
-## Como foi feito
+<details>
+<summary><b>Como foi feito</b> (detalhes técnicos)</summary>
 
 1. **Chave do cliente.** O Olist cria um `customer_id` novo a cada pedido, e
    a pessoa é identificada por `customer_unique_id`: 99.441 `customer_id`
@@ -119,21 +127,33 @@ prova.
 
 Ferramentas: Python (pandas, numpy, scipy, statsmodels, matplotlib, seaborn).
 
+</details>
+
 ## Como reproduzir
 
-```
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-jupyter notebook
-```
+1. Crie e ative um ambiente virtual, e instale as dependências:
 
-1. Baixe o dataset no Kaggle (link abaixo) e coloque os CSVs em `data/raw/`.
-2. Execute `notebooks/01_data_quality.ipynb`, que gera `data/processed/`.
-3. Execute `notebooks/02_analysis.ipynb`, que gera as figuras em `images/`.
+   **Windows (PowerShell)**
+   ```
+   py -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+   Se `py` não funcionar na sua máquina, use `python -m venv .venv`.
+
+   **macOS / Linux**
+   ```
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+2. Baixe o dataset no Kaggle (link abaixo) e coloque os CSVs em `data/raw/`.
+3. Inicie o Jupyter (`jupyter notebook`) e execute `notebooks/01_data_quality.ipynb`,
+   que gera `data/processed/`.
+4. Execute `notebooks/02_analysis.ipynb`, que gera as figuras em `images/`.
 
 `notebooks/00_explore.ipynb` traz a exploração inicial dos dados (opcional).
-Se `py` não funcionar na sua máquina, use `python -m venv .venv`.
 
 ## Dataset e licenças
 
